@@ -2,6 +2,9 @@ package com.example.zpi.controller;
 
 import com.example.zpi.payload.ProjectListDto;
 import com.example.zpi.service.ProjectListService;
+
+import lombok.RequiredArgsConstructor;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -11,13 +14,10 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/api/editions/{zpiDayId}/projects")
+@RequiredArgsConstructor
 public class ProjectListController {
 
     private final ProjectListService projectListService;
-
-    public ProjectListController(ProjectListService projectListService) {
-        this.projectListService = projectListService;
-    }
 
     @GetMapping
     public ResponseEntity<ProjectListDto> getProjectList(@PathVariable Long zpiDayId) {
