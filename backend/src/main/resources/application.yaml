@@ -1,3 +1,11 @@
 spring:
   application:
     name: zpi
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/zpi}
+    username: ${DB_USER:zpi}
+    password: ${DB_PASSWORD:zpi}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
