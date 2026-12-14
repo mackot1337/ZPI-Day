@@ -24,7 +24,7 @@ public class WebSecurityConfig {
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers(HttpMethod.GET, "/api/editions/*/projects").hasAnyRole("STUDENT",
-                                "OPIEKUN", "KOORDYNATOR", "LIDER", "CZLONEK_GRUPY")
+                                "OPIEKUN", "KOORDYNATOR", "LIDER", "CZLONEK_GRUPY").requestMatchers(HttpMethod.GET, "/api/auth/me").authenticated()
                         .anyRequest().denyAll())
                 .exceptionHandling(errors -> errors.authenticationEntryPoint((request, response, exception) -> {
                     response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
