@@ -23,8 +23,9 @@ public class WebSecurityConfig {
                 .httpBasic(Customizer.withDefaults())
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers(HttpMethod.GET, "/api/editions/*/projects").hasAnyRole("STUDENT",
-                                "OPIEKUN", "KOORDYNATOR", "LIDER", "CZLONEK_GRUPY").requestMatchers(HttpMethod.GET, "/api/auth/me").authenticated()
+                        .requestMatchers(HttpMethod.GET, "/api/editions/*/projects").hasRole("STUDENT")
+                        .requestMatchers(HttpMethod.GET, "/api/editions/*/rules-and-deadlines").hasRole("STUDENT")
+                        .requestMatchers(HttpMethod.GET, "/api/auth/me").authenticated()
                         .anyRequest().denyAll())
                 .exceptionHandling(errors -> errors.authenticationEntryPoint((request, response, exception) -> {
                     response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
