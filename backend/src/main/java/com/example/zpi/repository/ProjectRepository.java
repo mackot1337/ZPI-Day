@@ -16,6 +16,8 @@ public interface ProjectRepository extends JpaRepository<Project, Long> {
     @Query("select d.date from ZpiDay d where d.id = :id")
     Optional<LocalDate> findEditionDate(@Param("id") Long id);
 
+    List<Project> findByZpiDay_IdOrderByTeam_NameAsc(Long zpiDayId);
+
     @Query("""
             select p.id as projectId, p.topic as topic, t.name as team,
                    person.academicTitle as title, person.firstName as firstName, person.lastName as lastName,

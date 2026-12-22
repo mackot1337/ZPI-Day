@@ -277,12 +277,12 @@ FROM material m, projekt p, zespol z
 WHERE m.rodzaj = 'FISZKA' AND m.id_projektu = p.id_projektu AND p.id_zespolu = z.id_zespolu AND z.nazwa = 'SignAI';
 
 INSERT INTO decyzjalidera (id_lidera, id_projektu, wartosc, forma_pokazu)
-SELECT l.id_lidera, p.id_projektu, 'PRZYJETY', 'SCENA'
+SELECT l.id_lidera, p.id_projektu, 'OCENA_5_0', 'SCENA'
 FROM lidergrupyrecenzentow l, projekt p, zespol z
 WHERE z.nazwa = 'AirWatch' AND p.id_zespolu = z.id_zespolu;
 
 INSERT INTO decyzjalidera (id_lidera, id_projektu, wartosc, forma_pokazu)
-SELECT l.id_lidera, p.id_projektu, 'PRZYJETY', 'SESJA_POSTEROWA'
+SELECT l.id_lidera, p.id_projektu, 'OCENA_4_5', 'SESJA_POSTEROWA'
 FROM lidergrupyrecenzentow l, projekt p, zespol z
 WHERE z.nazwa = 'SignAI' AND p.id_zespolu = z.id_zespolu;
 
