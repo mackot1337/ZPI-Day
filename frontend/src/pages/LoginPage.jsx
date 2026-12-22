@@ -17,8 +17,8 @@ function LoginPage({ onLogin }) {
       return
     }
     const user = await response.json()
-    if (user.role !== 'STUDENT') {
-      setError('Spis projektów jest dostępny dla studenta.')
+    if (user.role !== 'STUDENT' && user.role !== 'KOORDYNATOR') {
+      setError('Ta rola nie ma jeszcze ekranu.')
       return
     }
     onLogin({ login, password, user })
